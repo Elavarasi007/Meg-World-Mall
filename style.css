@@ -1,0 +1,258 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* Header */
+.hero{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(25,50,112,0.45);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border-bottom:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 4px 20px rgba(0,0,0,0.10),
+        inset 0 1px 1px rgba(255,255,255,0.15);
+
+    z-index:1000;
+}
+
+.logo{
+    height:45px;
+    width:auto;
+}
+
+/* Video Section */
+.video-section{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+.video-section video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+}
+
+/* Full Screen Blur Overlay */
+.video-section::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+
+    background:rgba(25,50,112,0.10);
+
+    z-index:2;
+}
+
+/* Coming Soon Content */
+.video-overlay{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    z-index:3;
+    text-align:center;
+    width:90%;
+}
+
+/* Main Title */
+.video-overlay h1{
+    font-size:110px;
+    font-weight:900;
+    line-height:0.9;
+    letter-spacing:6px;
+    text-transform:uppercase;
+
+    background:linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #baf3ff 50%,
+        #193270 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.5),
+        0 0 30px rgba(12,193,224,0.25);
+}
+@media (max-width:768px){
+
+    .video-overlay h1{
+        font-size:55px;
+        letter-spacing:3px;
+
+        background:linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #eaf7ff 40%,
+            #8fd8ff 100%
+        );
+
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        background-clip:text;
+
+        text-shadow:
+            0 0 8px rgba(255,255,255,0.6),
+            0 0 20px rgba(12,193,224,0.3);
+    }
+}
+/* Subtitle */
+.video-overlay p{
+    margin-top:20px;
+
+    color:#ffffff;
+    font-size:24px;
+    font-weight:400;
+    letter-spacing:2px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Footer */
+footer{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+
+    text-align:center;
+    padding:14px 0;
+
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+
+    color:#ffffff;
+    font-size:13px;
+
+    z-index:1000;
+}
+
+/* Tablet */
+@media (max-width:1024px){
+
+    .video-overlay h1{
+        font-size:80px;
+        letter-spacing:4px;
+    }
+
+    .video-overlay p{
+        font-size:20px;
+    }
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+    .hero{
+        height:60px;
+    }
+
+    .logo{
+        height:35px;
+    }
+
+    .video-overlay h1{
+        font-size:55px;
+        letter-spacing:3px;
+    }
+
+    .video-overlay p{
+        font-size:15px;
+        margin-top:12px;
+    }
+
+    footer{
+        font-size:11px;
+        padding:10px 0;
+    }
+}
+
+/* Desktop Video */
+.desktop-video{
+    display:block;
+}
+
+/* Hide Mobile Video */
+.mobile-video{
+    display:none;
+}
+
+/* Mobile Only */
+@media (max-width:768px){
+
+    .desktop-video{
+        display:none;
+    }
+
+    .mobile-video{
+        display:block;
+    }
+}
+/* Default */
+.desktop-video{
+    display:block;
+}
+
+.mobile-video{
+    display:none;
+}
+
+/* Mobile View */
+@media (max-width:768px){
+
+    .desktop-video{
+        display:none;
+    }
+
+    .mobile-video{
+        display:block;
+    }
+
+    .mobile-video,
+    .desktop-video{
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+}
